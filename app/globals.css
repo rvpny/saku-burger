@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+
+  --color-bun: #F5EDD8;
+  --color-paper: #FFFBF0;
+  --color-char: #1A1A18;
+  --color-mustard: #E2A100;
+  --color-mustard-dark: #B57F00;
+  --color-chili: #D94A2B;
+  --color-pickle: #5C6B3C;
+  --color-smoke: #6B6459;
+  --color-line: #D8CDB4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bun);
+    color: var(--color-char);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-mustard);
+    color: var(--color-char);
+  }
+}
+
+/* Ticker strip */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+/* Entrance */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { animation: riseIn .55s ease-out both; }
+.reveal-late { animation: riseIn .55s ease-out .12s both; }
+.reveal-latest { animation: riseIn .55s ease-out .24s both; }
+
+/* Rotating starburst badge */
+@keyframes slowSpin {
+  to { transform: rotate(360deg); }
+}
+.badge-spin { animation: slowSpin 22s linear infinite; }
+
+/* Toast entrance */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.toast-in { animation: toastIn .22s ease-out both; }
+
+/* Dotted price leader */
+.leader {
+  flex: 1;
+  border-bottom: 2px dotted var(--color-line);
+  margin: 0 .6rem .35rem;
+  min-width: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
