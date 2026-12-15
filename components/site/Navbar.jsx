@@ -1,16 +1,17 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, X, ShoppingBag, ArrowUpRight } from 'lucide-react'
 import { useShop } from '@/components/ShopProvider'
 import BurgerMark from '@/components/site/BurgerMark'
 
 const links = [
-  { href: '/#menu', label: 'Menu' },
+  { href: '/#menu', label: 'Menu', id: 'menu' },
   { href: '/katalog', label: 'Katalog' },
-  { href: '/#cerita', label: 'Cerita' },
-  { href: '/#lokasi', label: 'Lokasi' },
+  { href: '/#cerita', label: 'Cerita', id: 'cerita' },
+  { href: '/#lokasi', label: 'Lokasi', id: 'lokasi' },
 ]
 
 const ticker = [
@@ -22,7 +23,33 @@ const ticker = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
   const { count, setCartOpen } = useShop()
+  const pathname = usePathname()
+  const isHome = pathname === '/'
+
+  useEffect(() => {
+    if (!isHome) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(e.target.id)
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    links.forEach((l) => {
+      if (!l.id) return
+      const el = document.getElementById(l.id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [isHome])
+
+  const isActive = (l) => {
+    if (l.href === '/katalog') return pathname.startsWith('/katalog') || pathname.startsWith('/produk')
+    return isHome && active === l.id
+  }
 
   return (
     <>
@@ -53,12 +80,25 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-7 md:flex" aria-label="Navigasi utama">
+          <nav className="hidden items-center gap-5 md:flex" aria-label="Navigasi utama">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} className="text-sm font-semibold text-char transition-colors hover:text-chili">
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={isActive(l) ? 'true' : undefined}
+                className={`px-2 py-1 text-sm font-semibold transition-colors ${
+                  isActive(l) ? 'bg-mustard text-char' : 'text-char hover:bg-mustard/40'
+                }`}
+              >
                 {l.label}
               </Link>
             ))}
+            <Link
+              href="/admin"
+              className="border-2 border-char px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase transition-colors hover:bg-char hover:text-bun"
+            >
+              Admin
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -101,11 +141,20 @@ export default function Navbar() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b border-line px-5 py-3.5 font-semibold"
+                className={`flex items-center justify-between border-b border-line px-5 py-3.5 font-semibold ${
+                  isActive(l) ? 'bg-mustard text-char' : ''
+                }`}
               >
                 {l.label} <span aria-hidden="true" className="font-mono text-xs text-smoke">→</span>
               </Link>
             ))}
+            <Link
+              href="/admin"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between border-b border-line px-5 py-3.5 font-semibold"
+            >
+              Admin <span aria-hidden="true" className="font-mono text-xs text-smoke">→</span>
+            </Link>
             <Link
               href="/katalog"
               onClick={() => setOpen(false)}
