@@ -3,9 +3,8 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Menu, X, ShoppingBag, ArrowUpRight } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { useShop } from '@/components/ShopProvider'
-import BurgerMark from '@/components/site/BurgerMark'
 
 const links = [
   { href: '/#menu', label: 'Menu', id: 'menu' },
@@ -14,12 +13,7 @@ const links = [
   { href: '/#lokasi', label: 'Lokasi', id: 'lokasi' },
 ]
 
-const ticker = [
-  'BUKA SETIAP HARI 11.00–23.00',
-  'JL. KEMANG RAYA NO. 8, JAKARTA',
-  'SMASH BURGER · FRIES · SHAKES',
-  'DIGILING SENDIRI TIAP PAGI',
-]
+const ticker = ['SAKU BURGER · KEMANG · No. 05', 'BUKA 11.00–23.00', 'DIGILING TIAP PAGI · BESI 250°C']
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -53,8 +47,8 @@ export default function Navbar() {
 
   return (
     <>
-      <div className="overflow-hidden bg-char py-1.5 text-mustard">
-        <div className="marquee-track font-mono text-[11px] tracking-[0.18em] uppercase">
+      <div className="flex h-[38px] items-center overflow-hidden bg-ink text-mustard">
+        <div className="marquee-track font-display text-[18px] tracking-[0.16em] uppercase">
           {[0, 1].map((i) => (
             <div key={i} className="flex shrink-0 items-center">
               {ticker.map((t) => (
@@ -68,35 +62,22 @@ export default function Navbar() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b-2 border-char bg-bun/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-          <Link href="/#main" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-            <span className="grid size-10 rotate-[-2deg] place-items-center rounded-md border-2 border-char bg-mustard text-char shadow-[3px_3px_0_0_var(--color-char)]">
-              <BurgerMark className="size-6" />
-            </span>
-            <span className="leading-none">
-              <span className="block font-display text-2xl font-extrabold tracking-wide uppercase">Saku</span>
-              <span className="block font-mono text-[10px] tracking-[0.28em] text-smoke uppercase">Burger · JKT</span>
+      <header className="sticky top-0 z-40 foil-masthead">
+        <div className="mx-auto flex h-[86px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8">
+          <Link href="/#main" className="group flex flex-col" onClick={() => setOpen(false)}>
+            <span className="font-display text-[48px] leading-[0.8] uppercase">Saku</span>
+            <span className="hidden font-mono text-[11px] leading-[1.4] tracking-[0.3em] text-ink uppercase sm:block">
+              Smash Burger · JKT
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-5 md:flex" aria-label="Navigasi utama">
+          <nav className="hidden items-center gap-[18px] md:flex" aria-label="Navigasi utama">
             {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                aria-current={isActive(l) ? 'true' : undefined}
-                className={`px-2 py-1 text-sm font-semibold transition-colors ${
-                  isActive(l) ? 'bg-mustard text-char' : 'text-char hover:bg-mustard/40'
-                }`}
-              >
+              <Link key={l.href} href={l.href} aria-current={isActive(l) ? 'true' : undefined} className="packet-tab">
                 {l.label}
               </Link>
             ))}
-            <Link
-              href="/admin"
-              className="border-2 border-char px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase transition-colors hover:bg-char hover:text-bun"
-            >
+            <Link href="/admin" className="packet-tab">
               Admin
             </Link>
           </nav>
@@ -106,59 +87,49 @@ export default function Navbar() {
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`Buka keranjang, ${count} item`}
-              className="relative grid size-10 place-items-center rounded-md border-2 border-char bg-paper transition-transform hover:-translate-y-0.5"
+              className="relative rounded-t-lg rounded-b-2xl border-[3px] border-ink bg-paper px-4 py-2.5 font-mono text-[15px] font-medium uppercase shadow-[4px_8px_12px_rgba(28,26,23,0.35)] transition-transform hover:-translate-y-0.5"
             >
-              <ShoppingBag className="size-4" />
-              {count > 0 && (
-                <span className="absolute -top-2 -right-2 grid min-w-[20px] place-items-center rounded-full border-2 border-char bg-mustard px-1 font-mono text-[10px] font-bold text-char">
-                  {count}
-                </span>
-              )}
+              Pocket [{count}]
             </button>
-            <Link
-              href="/katalog"
-              className="hidden items-center gap-1.5 rounded-md border-2 border-char bg-char px-4 py-2.5 text-sm font-bold text-bun shadow-[3px_3px_0_0_var(--color-mustard)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
-            >
-              Pesan <ArrowUpRight className="size-4" />
-            </Link>
+
             <button
               type="button"
-              className="grid size-10 place-items-center rounded-md border-2 border-char bg-paper md:hidden"
+              className="grid size-9 place-items-center border-[3px] border-ink bg-paper md:hidden"
               aria-expanded={open}
               aria-controls="nav-mobile"
               aria-label={open ? 'Tutup menu' : 'Buka menu'}
               onClick={() => setOpen((v) => !v)}
             >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+              {open ? <X className="size-4" /> : <Menu className="size-4" />}
             </button>
           </div>
         </div>
 
         {open && (
-          <div id="nav-mobile" className="border-t-2 border-char bg-bun md:hidden">
+          <div id="nav-mobile" className="border-t-[3px] border-ink bg-foil md:hidden">
             {links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className={`flex items-center justify-between border-b border-line px-5 py-3.5 font-semibold ${
-                  isActive(l) ? 'bg-mustard text-char' : ''
+                className={`flex items-center justify-between border-b border-line px-5 py-3.5 font-mono text-xs tracking-[0.14em] uppercase ${
+                  isActive(l) ? 'bg-chili text-paper' : ''
                 }`}
               >
-                {l.label} <span aria-hidden="true" className="font-mono text-xs text-smoke">→</span>
+                {l.label} <span aria-hidden="true">→</span>
               </Link>
             ))}
             <Link
               href="/admin"
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between border-b border-line px-5 py-3.5 font-semibold"
+              className="flex items-center justify-between border-b border-line px-5 py-3.5 font-mono text-xs tracking-[0.14em] uppercase"
             >
-              Admin <span aria-hidden="true" className="font-mono text-xs text-smoke">→</span>
+              Admin <span aria-hidden="true">→</span>
             </Link>
             <Link
               href="/katalog"
               onClick={() => setOpen(false)}
-              className="m-4 block rounded-md border-2 border-char bg-mustard px-5 py-3 text-center font-bold text-char"
+              className="m-4 block border-[3px] border-ink bg-mustard px-5 py-3 text-center font-mono text-xs font-bold tracking-[0.14em] uppercase"
             >
               Pesan Sekarang
             </Link>

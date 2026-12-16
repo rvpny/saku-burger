@@ -8,10 +8,10 @@ import { useShop } from '@/components/ShopProvider'
 import BurgerMark from '@/components/site/BurgerMark'
 
 const swatch = {
-  Burger: 'bg-mustard text-char',
-  Sides: 'bg-pickle text-bun',
-  Minuman: 'bg-chili text-bun',
-  Dessert: 'bg-char text-bun',
+  Burger: 'bg-mustard text-ink',
+  Sides: 'bg-pickle text-paper',
+  Minuman: 'bg-chili text-paper',
+  Dessert: 'bg-ink text-paper',
 }
 
 export default function Catalog() {
@@ -33,16 +33,18 @@ export default function Catalog() {
   }, [category, query, sort])
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-16">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 border-char pb-6">
-        <div>
-          <p className="mb-2 font-mono text-[11px] tracking-[0.22em] text-chili uppercase">Katalog · No. 05</p>
-          <h1 className="font-display text-[clamp(2.8rem,7vw,5rem)] font-extrabold uppercase leading-none">
+    <section className="mx-auto max-w-[1440px] px-6 py-12 md:px-10 md:py-16">
+      <header className="mb-8 border-b-[4px] border-ink pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h1 className="font-display text-[clamp(2.8rem,7vw,5.2rem)] uppercase leading-[0.88]">
             Semua dari besi.
           </h1>
+          <div className="flex items-center gap-3">
+            <span className="stamp stamp-double -rotate-2">{list.length} tersedia</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-soft">Harga sudah pajak</span>
+          </div>
         </div>
-        <p className="font-mono text-xs tracking-wide text-smoke uppercase">{list.length} produk tersedia</p>
-      </div>
+      </header>
 
       <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori">
         {categories.map((c) => (
@@ -51,8 +53,8 @@ export default function Catalog() {
             type="button"
             onClick={() => setCategory(c)}
             aria-pressed={category === c}
-            className={`rounded-md border-2 border-char px-4 py-2 text-sm font-bold transition-colors ${
-              category === c ? 'bg-char text-bun' : 'bg-paper text-char hover:bg-mustard'
+            className={`border-[3px] border-ink px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.06em] transition-colors ${
+              category === c ? 'bg-ink text-paper' : 'bg-paper text-ink hover:bg-mustard'
             }`}
           >
             {c}
@@ -60,25 +62,25 @@ export default function Catalog() {
         ))}
       </div>
 
-      <div className="mb-8 flex flex-col gap-3 border-2 border-char bg-paper px-4 py-3 sm:flex-row sm:items-center">
+      <div className="mb-8 flex flex-col gap-3 border-[3px] border-ink bg-paper px-4 py-3 sm:flex-row sm:items-center">
         <label className="flex flex-1 items-center gap-2.5">
-          <Search className="size-4 shrink-0 text-smoke" aria-hidden="true" />
+          <Search className="size-4 shrink-0 text-ink-soft" aria-hidden="true" />
           <span className="sr-only">Cari produk</span>
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari burger, sides, minuman…"
-            className="w-full bg-transparent py-1.5 text-sm outline-none placeholder:text-smoke/70"
+            className="w-full bg-transparent py-1.5 font-mono text-sm uppercase outline-none placeholder:text-ink-soft/60"
           />
         </label>
-        <label className="flex items-center gap-2 border-t-2 border-dashed border-line pt-2.5 text-sm text-smoke sm:border-t-0 sm:border-l-2 sm:pt-0 sm:pl-4">
+        <label className="flex items-center gap-2 border-t-2 border-dashed border-line pt-2.5 text-sm text-ink-soft sm:border-t-0 sm:border-l-2 sm:pt-0 sm:pl-4">
           <SlidersHorizontal className="size-4" aria-hidden="true" />
           <span className="sr-only">Urutkan</span>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="bg-transparent py-1.5 font-mono text-xs uppercase text-char outline-none"
+            className="bg-transparent py-1.5 font-mono text-xs uppercase text-ink outline-none"
           >
             <option value="populer">Paling populer</option>
             <option value="termurah">Harga terendah</option>
@@ -89,13 +91,13 @@ export default function Catalog() {
       </div>
 
       {list.length === 0 ? (
-        <div className="border-2 border-dashed border-char/40 py-16 text-center">
-          <p className="font-display text-3xl font-bold uppercase text-smoke">Tidak ada hasil</p>
-          <p className="mt-2 text-sm text-smoke">Coba kata kunci lain atau reset filter.</p>
+        <div className="border-[3px] border-dashed border-ink/40 py-16 text-center">
+          <p className="font-display text-[2.2rem] uppercase text-ink-soft">Tidak ada hasil</p>
+          <p className="mt-2 text-sm text-ink-soft">Coba kata kunci lain atau reset filter.</p>
           <button
             type="button"
             onClick={() => { setQuery(''); setCategory('Semua') }}
-            className="mt-5 rounded-md border-2 border-char px-5 py-2 text-sm font-bold hover:bg-mustard"
+            className="mt-5 border-[3px] border-ink px-5 py-2 text-sm font-bold uppercase hover:bg-mustard"
           >
             Reset filter
           </button>
@@ -103,40 +105,37 @@ export default function Catalog() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((p, i) => (
-            <article
-              key={p.id}
-              className="group flex flex-col border-2 border-char bg-paper p-5 transition-all hover:-translate-y-1 hover:shadow-[5px_5px_0_0_var(--color-char)]"
-            >
-              <div className="mb-4 flex items-start justify-between gap-2">
-                <span className={`grid size-14 shrink-0 place-items-center rounded-md border-2 border-char ${swatch[p.category]}`}>
+            <article key={p.id} className="sachet crimp group p-5">
+              <div className="flex items-start justify-between gap-2 pt-2">
+                <span className={`grid size-14 shrink-0 place-items-center border-[3px] border-ink ${swatch[p.category]}`}>
                   <BurgerMark className="size-7" />
                 </span>
                 <div className="flex flex-col items-end gap-1">
-                  <span className="font-mono text-[10px] tracking-[0.14em] text-smoke uppercase">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-soft">
                     {String(i + 1).padStart(2, '0')} · {p.category}
                   </span>
                   {p.stock === 0 ? (
-                    <span className="rounded-full border border-char bg-char px-2 py-0.5 font-mono text-[9px] font-bold tracking-widest text-bun uppercase">Habis</span>
+                    <span className="border-2 border-ink bg-ink px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-paper">Habis</span>
                   ) : p.stock < 10 ? (
-                    <span className="rounded-full border border-chili px-2 py-0.5 font-mono text-[9px] font-bold tracking-widest text-chili uppercase">Sisa {p.stock}</span>
+                    <span className="border-2 border-chili px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-chili">Sisa {p.stock}</span>
                   ) : (
-                    <span className="rounded-full border border-pickle px-2 py-0.5 font-mono text-[9px] font-bold tracking-widest text-pickle uppercase">Tersedia</span>
+                    <span className="border-2 border-pickle px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-pickle">Tersedia</span>
                   )}
                 </div>
               </div>
 
-              <Link href={`/produk/${p.id}`} className="font-display text-2xl font-bold uppercase leading-none hover:text-chili">
+              <Link href={`/produk/${p.id}`} className="mt-3 font-display text-[1.9rem] uppercase leading-[0.9] hover:text-chili">
                 {p.name}
               </Link>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-smoke">{p.desc}</p>
+              <p className="mt-2 flex-1 font-mono text-[11px] leading-relaxed text-ink-soft">{p.desc}</p>
 
               <div className="mt-4 flex items-center justify-between gap-3 border-t-2 border-dashed border-line pt-3">
-                <span className="font-mono text-sm">{formatRupiah(p.price)}</span>
+                <span className="font-mono text-sm font-bold">{formatRupiah(p.price)}</span>
                 <button
                   type="button"
                   disabled={p.stock === 0}
                   onClick={() => addToCart(p)}
-                  className="rounded-md border-2 border-char bg-mustard px-3.5 py-1.5 text-xs font-bold transition-colors hover:bg-char hover:text-bun disabled:cursor-not-allowed disabled:opacity-40"
+                  className="border-[3px] border-ink bg-mustard px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase transition-colors hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {p.stock === 0 ? 'Habis' : '+ Keranjang'}
                 </button>
@@ -146,12 +145,12 @@ export default function Catalog() {
         </div>
       )}
 
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-2 border-char bg-char px-6 py-5 text-bun">
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-[3px] border-ink bg-ink px-6 py-5 text-paper">
         <p className="text-sm">
           <span className="font-bold text-mustard">Semua ini UI demo.</span>{' '}
-          <span className="text-bun/60">Data produk contoh, tanpa transaksi asli.</span>
+          <span className="text-paper/60">Data produk contoh, tanpa transaksi asli.</span>
         </p>
-        <Link href="/checkout" className="rounded-md border-2 border-bun/30 px-5 py-2.5 text-xs font-bold hover:border-mustard hover:text-mustard">
+        <Link href="/checkout" className="border-2 border-paper/30 px-5 py-2.5 font-mono text-[11px] font-bold uppercase hover:border-mustard hover:text-mustard">
           Coba halaman checkout
         </Link>
       </div>

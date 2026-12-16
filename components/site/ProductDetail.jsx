@@ -15,10 +15,10 @@ export default function ProductDetail({ id }) {
 
   if (!product) {
     return (
-      <section className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
-        <p className="font-display text-4xl font-extrabold uppercase">Produk tidak ditemukan</p>
-        <p className="mt-3 text-smoke">Mungkin sudah habis atau tautannya salah.</p>
-        <Link href="/katalog" className="mt-6 inline-block rounded-md border-2 border-char bg-char px-5 py-2.5 text-sm font-bold text-bun">
+      <section className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <p className="font-display text-[2.6rem] uppercase leading-none">Produk tidak ditemukan</p>
+        <p className="mt-3 text-ink-soft">Mungkin sudah habis atau tautannya salah.</p>
+        <Link href="/katalog" className="mt-6 inline-block border-[3px] border-ink bg-ink px-5 py-2.5 text-sm font-bold uppercase text-paper">
           Kembali ke katalog
         </Link>
       </section>
@@ -38,25 +38,25 @@ export default function ProductDetail({ id }) {
   }
 
   return (
-    <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 md:py-16">
-      <Link href="/katalog" className="inline-flex items-center gap-2 font-mono text-xs tracking-wide text-smoke uppercase hover:text-chili">
+    <section className="mx-auto max-w-[1440px] px-6 py-10 md:px-10 md:py-16">
+      <Link href="/katalog" className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-soft hover:text-chili">
         <ArrowLeft className="size-4" /> Kembali ke katalog
       </Link>
 
       <div className="mt-8 grid gap-10 md:grid-cols-2">
         <div>
-          <div className="relative grid aspect-[4/3] place-items-center border-2 border-char bg-mustard/25">
-            <BurgerMark className="size-32 text-char sm:size-40" />
-            <span className="absolute top-4 left-4 font-mono text-[10px] tracking-[0.2em] text-smoke uppercase">
-              No. 05 · {product.category}
-            </span>
-            <span className="absolute right-4 bottom-4 font-display text-6xl font-extrabold text-char/10 uppercase">
-              Saku
-            </span>
+          <div className="packet crimp relative grid aspect-[4/3] place-items-center p-8">
+            <div className="absolute inset-x-6 top-8 flex justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-ink-soft">
+              <span>No. 05 · {product.category}</span>
+              <span>Batch 051226</span>
+            </div>
+            <BurgerMark className="size-32 text-ink sm:size-40" />
+            <p className="absolute right-6 bottom-10 font-display text-[3.6rem] uppercase leading-none text-ink/10">Saku</p>
+            <span className="stamp stamp-double absolute bottom-8 left-6 bg-paper">{product.tag}</span>
           </div>
           <div className="mt-3 grid grid-cols-3 gap-3">
             {['Daging segar', 'Besi panas', 'Disusun cepat'].map((t) => (
-              <div key={t} className="border-2 border-char bg-paper p-3 text-center font-mono text-[10px] tracking-wide uppercase text-smoke">
+              <div key={t} className="border-[3px] border-ink bg-paper p-3 text-center font-mono text-[10px] uppercase tracking-wide text-ink-soft">
                 {t}
               </div>
             ))}
@@ -65,31 +65,31 @@ export default function ProductDetail({ id }) {
 
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border border-char px-2.5 py-1 font-mono text-[9px] font-bold tracking-widest uppercase">{product.tag}</span>
+            <span className="stamp">{product.tag}</span>
             {product.stock > 0 ? (
-              <span className="rounded-full border border-pickle px-2.5 py-1 font-mono text-[9px] font-bold tracking-widest text-pickle uppercase">Stok {product.stock}</span>
+              <span className="border-2 border-pickle px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-pickle">Stok {product.stock}</span>
             ) : (
-              <span className="rounded-full bg-char px-2.5 py-1 font-mono text-[9px] font-bold tracking-widest text-bun uppercase">Habis</span>
+              <span className="border-2 border-ink bg-ink px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-widest text-paper">Habis</span>
             )}
-            <span className="font-mono text-[10px] tracking-wide text-smoke uppercase">± {product.kcal} kkal</span>
+            <span className="font-mono text-[10px] uppercase tracking-wide text-ink-soft">± {product.kcal} kkal</span>
           </div>
 
-          <h1 className="mt-4 font-display text-[clamp(2.8rem,6vw,4.6rem)] font-extrabold uppercase leading-none">
+          <h1 className="mt-4 font-display text-[clamp(2.8rem,6vw,4.8rem)] uppercase leading-[0.86]">
             {product.name}
           </h1>
-          <p className="mt-2 font-mono text-lg font-medium text-chili">{formatRupiah(product.price)}</p>
-          <p className="mt-4 max-w-lg leading-relaxed text-smoke">{product.detail}</p>
+          <p className="mt-2 inline-block border-[3px] border-ink bg-paper px-3 py-1 font-mono text-lg font-bold text-chili">{formatRupiah(product.price)}</p>
+          <p className="mt-4 max-w-lg leading-relaxed text-ink-soft">{product.detail}</p>
 
           <div className="mt-8">
-            <h2 className="mb-3 font-mono text-[11px] tracking-[0.2em] text-smoke uppercase">Tambahan topping</h2>
+            <h2 className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">Tambahan topping</h2>
             <div className="grid gap-2 sm:grid-cols-2">
               {extras.map((e) => (
                 <label
                   key={e.id}
-                  className={`flex cursor-pointer items-center justify-between gap-3 border-2 px-4 py-3 text-sm transition-colors ${
+                  className={`flex cursor-pointer items-center justify-between gap-3 border-[3px] px-4 py-3 text-sm transition-colors ${
                     selected.find((x) => x.id === e.id)
-                      ? 'border-char bg-mustard/30'
-                      : 'border-line bg-paper hover:border-char'
+                      ? 'border-ink bg-mustard/40'
+                      : 'border-line bg-paper hover:border-ink'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 font-medium">
@@ -97,18 +97,18 @@ export default function ProductDetail({ id }) {
                       type="checkbox"
                       checked={Boolean(selected.find((x) => x.id === e.id))}
                       onChange={() => toggleExtra(e)}
-                      className="size-4 accent-char"
+                      className="size-4 accent-ink"
                     />
                     {e.name}
                   </span>
-                  <span className="font-mono text-xs text-smoke">+{formatRupiah(e.price)}</span>
+                  <span className="font-mono text-xs text-ink-soft">+{formatRupiah(e.price)}</span>
                 </label>
               ))}
             </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 border-t-2 border-char pt-6">
-            <div className="inline-flex items-center rounded-md border-2 border-char bg-paper">
+          <div className="mt-8 flex flex-wrap items-center gap-4 border-t-[3px] border-ink pt-6">
+            <div className="inline-flex items-center border-[3px] border-ink bg-paper">
               <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Kurangi jumlah" className="grid size-10 place-items-center hover:text-chili">
                 <Minus className="size-4" />
               </button>
@@ -121,16 +121,16 @@ export default function ProductDetail({ id }) {
               type="button"
               onClick={add}
               disabled={product.stock === 0}
-              className="flex-1 rounded-md border-2 border-char bg-char px-6 py-3.5 text-sm font-bold text-bun shadow-[4px_4px_0_0_var(--color-mustard)] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none sm:min-w-64"
+              className="packet-cta flex-1 justify-center disabled:cursor-not-allowed disabled:opacity-40 sm:min-w-64 sm:flex-none"
             >
-              {product.stock === 0 ? 'Stok habis' : `Tambah ke keranjang · ${formatRupiah(total)}`}
+              {product.stock === 0 ? 'Stok habis' : `Tambah · ${formatRupiah(total)}`}
             </button>
           </div>
 
           <dl className="mt-8 grid gap-2 text-sm">
-            <div className="flex justify-between border-b border-line py-2"><dt className="text-smoke">Disajikan</dt><dd className="font-medium">± 8 menit</dd></div>
-            <div className="flex justify-between border-b border-line py-2"><dt className="text-smoke">Alergi?</dt><dd className="font-medium">Beri tahu saat pesan</dd></div>
-            <div className="flex justify-between py-2"><dt className="text-smoke">Dine-in / bungkus</dt><dd className="font-medium">Tersedia</dd></div>
+            <div className="flex justify-between border-b border-line py-2"><dt className="text-ink-soft">Disajikan</dt><dd className="font-medium">± 8 menit</dd></div>
+            <div className="flex justify-between border-b border-line py-2"><dt className="text-ink-soft">Alergi?</dt><dd className="font-medium">Beri tahu saat pesan</dd></div>
+            <div className="flex justify-between py-2"><dt className="text-ink-soft">Dine-in / bungkus</dt><dd className="font-medium">Tersedia</dd></div>
           </dl>
         </div>
       </div>

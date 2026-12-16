@@ -51,7 +51,7 @@ export default function ChatWidget() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="chat-panel"
-        className="fixed right-4 bottom-4 z-[65] inline-flex items-center gap-2 rounded-md border-2 border-char bg-mustard px-5 py-3.5 text-sm font-bold text-char shadow-[4px_4px_0_0_var(--color-char)] transition-transform hover:-translate-y-0.5"
+        className="fixed right-4 bottom-4 z-[65] inline-flex items-center gap-2 border-[3px] border-ink bg-mustard px-5 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-ink shadow-[4px_10px_16px_rgba(28,26,23,0.35)] transition-transform hover:-translate-y-0.5"
       >
         {open ? <X className="size-4" /> : <MessageCircle className="size-4" />}
         {open ? 'Tutup chat' : 'Chat admin'}
@@ -61,17 +61,17 @@ export default function ChatWidget() {
       {open && (
         <div
           id="chat-panel"
-          className="fixed right-4 bottom-[4.8rem] z-[65] flex h-[min(70vh,460px)] w-[min(92vw,360px)] flex-col overflow-hidden border-2 border-char bg-bun shadow-[6px_6px_0_0_var(--color-char)]"
+          className="fixed right-4 bottom-[4.8rem] z-[65] flex h-[min(70vh,460px)] w-[min(92vw,360px)] flex-col overflow-hidden border-[3px] border-ink bg-paper shadow-[10px_16px_26px_rgba(28,26,23,0.35)]"
         >
-          <div className="flex items-center justify-between border-b-2 border-char bg-char px-4 py-3 text-bun">
+          <div className="flex items-center justify-between border-b-[3px] border-ink bg-ink px-4 py-3 text-paper">
             <div className="flex items-center gap-2.5">
-              <span className="grid size-8 place-items-center rounded-md bg-mustard font-display text-sm font-bold text-char">S</span>
+              <span className="grid size-8 place-items-center bg-mustard font-display text-sm text-ink">S</span>
               <div>
-                <p className="text-sm font-semibold leading-tight">Admin Saku</p>
-                <p className="font-mono text-[10px] tracking-wide text-bun/50 uppercase">Online · balas cepat</p>
+                <p className="font-display text-lg uppercase leading-none">Admin Saku</p>
+                <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-paper/50">Online · balas cepat</p>
               </div>
             </div>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Tutup chat" className="text-bun/70 hover:text-mustard">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Tutup chat" className="text-paper/70 hover:text-mustard">
               <X className="size-4" />
             </button>
           </div>
@@ -81,17 +81,17 @@ export default function ChatWidget() {
               <div key={i} className={`flex ${m.from === 'me' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[80%] border-2 px-3.5 py-2.5 text-sm ${
                   m.from === 'me'
-                    ? 'rounded-md rounded-br-none border-char bg-mustard text-char'
-                    : 'rounded-md rounded-bl-none border-char bg-paper text-char'
+                    ? 'rounded-none rounded-br-none border-ink bg-mustard text-ink'
+                    : 'rounded-none rounded-bl-none border-ink bg-paper text-ink'
                 }`}>
                   <p>{m.text}</p>
-                  <p className={`mt-1 font-mono text-[9px] ${m.from === 'me' ? 'text-char/50' : 'text-smoke'}`}>{m.time}</p>
+                  <p className={`mt-1 font-mono text-[9px] ${m.from === 'me' ? 'text-ink/50' : 'text-smoke'}`}>{m.time}</p>
                 </div>
               </div>
             ))}
             {typing && (
               <div className="flex justify-start">
-                <div className="rounded-md rounded-bl-none border-2 border-char bg-paper px-4 py-3 text-sm">
+                <div className="rounded-none rounded-bl-none border-2 border-ink bg-paper px-4 py-3 text-sm">
                   <span className="inline-flex gap-1">
                     <span className="size-1.5 animate-bounce rounded-full bg-smoke" />
                     <span className="size-1.5 animate-bounce rounded-full bg-smoke [animation-delay:.15s]" />
@@ -102,18 +102,18 @@ export default function ChatWidget() {
             )}
           </div>
 
-          <form onSubmit={send} className="flex items-center gap-2 border-t-2 border-char bg-paper p-3">
+          <form onSubmit={send} className="flex items-center gap-2 border-t-2 border-ink bg-paper p-3">
             <input
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder="Tulis pesan…"
               aria-label="Pesan chat"
-              className="min-w-0 flex-1 rounded-md border-2 border-char bg-bun px-4 py-2.5 text-sm outline-none focus:border-chili"
+              className="min-w-0 flex-1 rounded-none border-2 border-ink bg-paper px-4 py-2.5 text-sm outline-none focus:border-chili"
             />
             <button
               type="submit"
               aria-label="Kirim pesan"
-              className="grid size-10 shrink-0 place-items-center rounded-md border-2 border-char bg-char text-bun transition-colors hover:bg-chili"
+              className="grid size-10 shrink-0 place-items-center rounded-none border-2 border-ink bg-ink text-paper transition-colors hover:bg-chili"
             >
               <Send className="size-4" />
             </button>

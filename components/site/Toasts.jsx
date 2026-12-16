@@ -16,7 +16,7 @@ export default function Toasts() {
       {toasts.map((t) => (
         <div
           key={t.id}
-          className={`toast-in pointer-events-auto border-2 border-char bg-paper p-4 shadow-[4px_4px_0_0_var(--color-char)] ${tones[t.tone] || tones.info} border-l-8`}
+          className={`toast-in pointer-events-auto border-[3px] border-ink bg-paper p-4 shadow-[4px_10px_16px_rgba(28,26,23,0.35)] ${tones[t.tone] || tones.info} border-l-8`}
         >
           <div className="flex items-start justify-between gap-3">
             <div>
